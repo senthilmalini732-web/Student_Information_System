@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Information System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+  <aside class="sidebar">
+    <h2>🎓 StudentInfo</h2>
+    <p class="side-sub">Management System</p>
+
+    <nav>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#profile">Student Profile</a>
+      <a href="#registration">Student Registration</a>
+      <a href="#students">Student Listing</a>
+      <a href="#academic">Academic Records</a>
+      <a href="#attendance">Attendance Records</a>
+      <a href="#fees">Fee Management</a>
+      <a href="#documents">Student Documents</a>
+      <a href="#reports">Reports</a>
+      <a href="#login">Login / Register</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1>Student Information System</h1>
+        <p>Manage student records easily</p>
+      </div>
+      <span class="admin">Admin Dashboard</span>
+    </header>
+
+    <!-- Dashboard -->
+    <section id="dashboard" class="section">
+      <h2>Dashboard</h2>
+      <p class="muted">Student statistics and academic overview</p>
+
+      <div class="stats">
+        <div class="stat-card">
+          <h3 id="totalStudents">0</h3>
+          <p>Total Students</p>
+        </div>
+        <div class="stat-card">
+          <h3 id="totalAttendance">0</h3>
+          <p>Attendance Records</p>
+        </div>
+        <div class="stat-card">
+          <h3 id="totalFees">₹0</h3>
+          <p>Fees Collected</p>
+        </div>
+        <div class="stat-card">
+          <h3 id="totalDocuments">0</h3>
+          <p>Documents Uploaded</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Welcome to StudentInfo</h3>
+        <p>
+          This system helps educational institutions manage student
+          profiles, registration, academic records, attendance,
+          fee details and documents.
+        </p>
+      </div>
+    </section>
+
+    <!-- Student Profile -->
+    <section id="profile" class="section">
+      <h2>Student Profile</h2>
+      <div class="panel">
+        <p>Enter a registered Student ID to view the profile.</p>
+        <div class="inline-form">
+          <input id="profileId" placeholder="Enter Student ID">
+          <button onclick="viewProfile()">View Profile</button>
+        </div>
+        <div id="profileResult" class="result"></div>
+      </div>
+    </section>
+
+    <!-- Registration -->
+    <section id="registration" class="section">
+      <h2>Student Registration</h2>
+      <div class="panel">
+        <form id="studentForm">
+          <div class="form-grid">
+            <div>
+              <label>Full Name</label>
+              <input id="studentName" required placeholder="Enter full name">
+            </div>
+            <div>
+              <label>Date of Birth</label>
+              <input id="dob" type="date" required>
+            </div>
+            <div>
+              <label>Gender</label>
+              <select id="gender" required>
+                <option value="">Select Gender</option>
+                <option>Female</option>
+                <option>Male</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div>
+              <label>Contact Number</label>
+              <input id="phone" type="tel" required pattern="[0-9]{10}" placeholder="10 digit number">
+            </div>
+            <div>
+              <label>Email</label>
+              <input id="email" type="email" required placeholder="Enter email">
+            </div>
+            <div>
+              <label>Department</label>
+              <select id="department" required>
+                <option value="">Select Department</option>
+                <option>ECE</option>
+                <option>CSE</option>
+                <option>EEE</option>
+                <option>IT</option>
+                <option>Mechanical</option>
+                <option>Civil</option>
+              </select>
+            </div>
+            <div>
+              <label>Year / Semester</label>
+              <select id="year" required>
+                <option value="">Select Year</option>
+                <option>First Year</option>
+                <option>Second Year</option>
+                <option>Third Year</option>
+                <option>Fourth Year</option>
+              </select>
+            </div>
+            <div>
+              <label>CGPA</label>
+              <input id="cgpa" type="number" min="0" max="10" step="0.01" placeholder="Enter CGPA">
+            </div>
+            <div class="full">
+              <label>Address</label>
+              <textarea id="address" required placeholder="Enter address"></textarea>
+            </div>
+          </div>
+          <button type="submit">Register Student</button>
+        </form>
+        <p id="registrationMessage" class="result"></p>
+      </div>
+    </section>
+
+    <!-- Student Listing -->
+    <section id="students" class="section">
+      <h2>Student Listing</h2>
+      <div class="panel">
+        <div class="inline-form">
+          <input id="searchStudent" placeholder="Search by name or ID">
+          <select id="filterDepartment">
+            <option value="">All Departments</option>
+            <option>ECE</option>
+            <option>CSE</option>
+            <option>EEE</option>
+            <option>IT</option>
+            <option>Mechanical</option>
+            <option>Civil</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Student ID</th>
+                <th>Name</th>
+                <th>Department</th>
+                <th>Year</th>
+                <th>Contact</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="studentTable">
+              <tr><td colspan="6">No students registered yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Academic Records -->
+    <section id="academic" class="section">
+      <h2>Academic Records</h2>
+      <div class="panel">
+        <form id="academicForm">
+          <label>Student ID</label>
+          <input id="academicStudentId" required placeholder="Enter registered Student ID">
+
+          <label>Subject</label>
+          <input id="subject" required placeholder="Enter subject">
+
+          <label>Marks (out of 100)</label>
+          <input id="marks" type="number" min="0" max="100" required>
+
+          <button type="submit">Add Academic Record</button>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Student ID</th>
+                <th>Subject</th>
+                <th>Marks</th>
+                <th>Grade</th>
+              </tr>
+            </thead>
+            <tbody id="academicTable">
+              <tr><td colspan="4">No academic records available.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Attendance -->
+    <section id="attendance" class="section">
+      <h2>Attendance Records</h2>
+      <div class="panel">
+        <form id="attendanceForm">
+          <label>Student ID</label>
+          <input id="attendanceStudentId" required placeholder="Enter Student ID">
+
+          <label>Date</label>
+          <input id="attendanceDate" type="date" required>
+
+          <label>Status</label>
+          <select id="attendanceStatus" required>
+            <option value="Present">Present</option>
+            <option value="Absent">Absent</option>
+          </select>
+
+          <button type="submit">Save Attendance</button>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Student ID</th>
+                <th>Date</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="attendanceTable">
+              <tr><td colspan="3">No attendance records available.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fee Management -->
+    <section id="fees" class="section">
+      <h2>Fee Management</h2>
+      <div class="panel">
+        <form id="feeForm">
+          <label>Student ID</label>
+          <input id="feeStudentId" required placeholder="Enter Student ID">
+
+          <label>Fee Amount (₹)</label>
+          <input id="feeAmount" type="number" min="1" required>
+
+          <label>Payment Status</label>
+          <select id="feeStatus">
+            <option>Paid</option>
+            <option>Pending</option>
+          </select>
+
+          <button type="submit">Save Fee Record</button>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Student ID</th>
+                <th>Amount</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="feeTable">
+              <tr><td colspan="3">No fee records available.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Documents -->
+    <section id="documents" class="section">
+      <h2>Student Documents</h2>
+      <div class="panel">
+        <form id="documentForm">
+          <label>Student ID</label>
+          <input id="documentStudentId" required placeholder="Enter Student ID">
+
+          <label>Document Type</label>
+          <select id="documentType">
+            <option>ID Proof</option>
+            <option>Certificate</option>
+            <option>Mark Sheet</option>
+            <option>Other</option>
+          </select>
+
+          <label>Select Document</label>
+          <input id="documentFile" type="file" required>
+
+          <button type="submit">Add Document Record</button>
+        </form>
+        <p id="documentMessage" class="result"></p>
+        <p class="muted">Demo only: the selected file is not uploaded to a server.</p>
+        <div id="documentList"></div>
+      </div>
+    </section>
+
+    <!-- Reports -->
+    <section id="reports" class="section">
+      <h2>Reports</h2>
+      <div class="panel">
+        <p>View a summary of the records entered in this session.</p>
+        <button onclick="generateReport()">Generate Report</button>
+        <button class="secondary" onclick="window.print()">Print Report</button>
+        <div id="reportResult" class="result"></div>
+      </div>
+    </section>
+
+    <!-- Login -->
+    <section id="login" class="section">
+      <h2>Login / Register</h2>
+      <div class="panel login-panel">
+        <form id="loginForm">
+          <label>Username</label>
+          <input id="username" required placeholder="Enter username">
+          <label>Password</label>
+          <input id="password" type="password" required placeholder="Enter password">
+          <button type="submit">Login</button>
+        </form>
+        <p id="loginMessage" class="result"></p>
+        <p class="muted">Demo interface only. No secure authentication is connected.</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 Student Information System | Web Development Project</p>
+    </footer>
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
